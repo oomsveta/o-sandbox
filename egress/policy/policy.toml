@@ -46,6 +46,10 @@ allow = [
     # GitHub: read-only browsing, never authenticated
     { host = "github.com", methods = ["GET", "HEAD"] },
     { host = "raw.githubusercontent.com", methods = ["GET", "HEAD"] },
+
+    # Google Cloud Storage (uncomment if needed)
+    # { host = "oauth2.googleapis.com", methods = ["POST"], path = "/token" },
+    # { host = "storage.googleapis.com", methods = ["PATCH", "PUT", "GET"] },
 ]
 
 # ---------------------------------------------------------------------------
