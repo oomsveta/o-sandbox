@@ -1,7 +1,10 @@
 # The dev container. Odoo 17 to 19 run on Python 3.10 to 3.12; for Odoo 16 or
 # older, use 3.10.
 ARG PYTHON_VERSION=3.12
+# For rsfu: keep in sync with its rust-toolchain.toml.
+ARG RUST_VERSION=1.96.1
 FROM node:26-trixie AS node
+FROM rust:${RUST_VERSION}-trixie AS rust
 FROM python:${PYTHON_VERSION}-trixie
 
 ARG TARGETARCH
@@ -36,8 +39,22 @@ RUN python -m venv /opt/venv \
     && /opt/venv/bin/pip install --no-cache-dir phonenumbers websocket-client \
     && chown -R dev:dev /opt/venv
 
+# Rust, for o-sfu, owned by the dev user so that rustup and `cargo install`
+# work without sudo. The image only has the compiler and cargo: add what
+# rust-analyzer needs (rust-src), the linters, and the nightly rustfmt that
+# o-sfu's rustfmt.toml relies on (`cargo +nightly fmt`).
+RUN install -d -o dev -g dev /opt/rustup /opt/cargo
+COPY --from=rust --chown=dev:dev /usr/local/rustup /opt/rustup
+COPY --from=rust --chown=dev:dev /usr/local/cargo /opt/cargo
+ENV RUSTUP_HOME=/opt/rustup \
+    CARGO_HOME=/opt/cargo
+USER dev
+RUN /opt/cargo/bin/rustup component add clippy rustfmt rust-src \
+    && /opt/cargo/bin/rustup toolchain install nightly --profile minimal --component rustfmt
+USER root
+
 # /usr/games: cowsay and fortune
-ENV PATH="/opt/venv/bin:${PATH}:/usr/games" \
+ENV PATH="/opt/venv/bin:/opt/cargo/bin:${PATH}:/usr/games" \
     EDITOR=vim \
     ODOO_RC=/etc/odoo/odoo.conf
 

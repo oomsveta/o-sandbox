@@ -25,7 +25,8 @@
         "ms-python.debugpy",
         "ms-python.python",
         "Odoo.odoo",
-        "Odoo.owl-vision"
+        "Odoo.owl-vision",
+        "rust-lang.rust-analyzer"
       ],
       "settings": {
         "python.terminal.activateEnvironment": false,
@@ -34,6 +35,9 @@
         "terminal.integrated.defaultProfile.linux": "zsh",
         // costs too much RAM and is redundant with Odoo LS
         "python.languageServer": "None",
+        // As recommended by o-sfu's CONTRIBUTING.md
+        "rust-analyzer.check.command": "clippy",
+        "rust-analyzer.rustfmt.extraArgs": ["+nightly"],
         // Worktrees (one per task, each a full copy of the repos): neither
         // watched nor searched. Odoo LS skips them too (odoo/odools.toml).
         "files.watcherExclude": { "**/tasks/**": true },

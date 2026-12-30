@@ -34,6 +34,11 @@ allow = [
     # npm packages (read-only: no `npm publish`)
     { host = "registry.npmjs.org", methods = ["GET", "HEAD"] },
 
+    # Rust toolchains and crates (read-only: no `cargo publish`)
+    { host = "static.rust-lang.org", methods = ["GET", "HEAD"] },
+    { host = "index.crates.io", methods = ["GET", "HEAD"] },
+    { host = "static.crates.io", methods = ["GET", "HEAD"] },
+
     # VS Code server and extensions
     { host = "update.code.visualstudio.com", methods = ["GET", "HEAD"] },
     { host = "vscode.download.prss.microsoft.com", methods = ["GET", "HEAD"] },
